@@ -43,7 +43,7 @@ export function ServicesHomePage() {
 
     <section className="services-section" id="cooking">
       <div className="services-wrap">
-        <div className="services-heading"><div><p className="services-eyebrow">Our featured cooking experience</p><h2>Make room at the table.</h2></div><p>One garden, the same welcoming kitchen. Choose a cooking class or add farming to your day.</p></div>
+        <div className="services-heading"><div><p className="services-eyebrow">Vietnamese cooking classes</p><h2>Make room at the table.</h2></div><p>Join a cooking class at Tra Que Garden or have our team come to your private villa in Hoi An.</p></div>
         <div className="services-cooking-grid">
           <figure><img src="/images/services/traque-guests.webp" alt="Guests showing the Vietnamese dishes they prepared at Tra Que Garden" width="1200" height="900" loading="lazy"/><figcaption>Tra Que Garden Restaurant & Vietnamese Cooking Class<br/>Tra Que Vegetable Village, Hoi An</figcaption></figure>
           <div className="services-feature-copy">
@@ -58,6 +58,10 @@ export function ServicesHomePage() {
             <TrackedLink className="services-text-link" href="/cooking-classes-hoi-an" sourcePage="homepage" destinationPage="/cooking-classes-hoi-an" section="featured_cooking" ctaId="home_cooking">Explore the Tra Que Garden experience</TrackedLink>
           </div>
         </div>
+        <article className="services-pay-note">
+          <div><h3>Private cooking at your villa</h3><p>Spend three hours preparing Vietnamese dishes with a local instructor at your villa or private house in Hoi An.</p></div>
+          <TrackedLink href="/private-villa-cooking-class-hoi-an" sourcePage="homepage" destinationPage="/private-villa-cooking-class-hoi-an" section="featured_cooking" ctaId="home_villa_cooking">Explore the villa cooking class</TrackedLink>
+        </article>
       </div>
     </section>
 

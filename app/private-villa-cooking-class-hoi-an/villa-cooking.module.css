@@ -1,0 +1,140 @@
+.page {
+  background: var(--services-paper);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .85fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 78px);
+  padding-block: clamp(36px, 6vw, 80px);
+}
+
+.page h1 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+
+.intro {
+  max-width: 54ch;
+  margin: 20px 0 24px;
+  color: var(--services-muted);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.jump {
+  margin-bottom: 20px;
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 37%;
+  border-radius: 5px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0 32px;
+  padding-block: 15px;
+  border-block: 1px solid var(--line);
+}
+
+.facts dt, .menu span {
+  color: var(--services-muted);
+}
+
+.facts dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 55%;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.menu span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.included {
+  margin-top: 36px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.included ul {
+  display: grid;
+  gap: 7px;
+  padding-left: 22px;
+}
+
+.booking {
+  min-width: 0;
+  scroll-margin-top: 20px;
+  border-top: 4px solid var(--services-leaf);
+}
+
+.booking p[id] {
+  margin-bottom: 13px;
+}
+
+.booking button {
+  margin-block: 14px 8px;
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #edf1df;
+}
+
+.total output {
+  font-weight: 800;
+}
+
+.booking .error {
+  color: #8a2d20;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

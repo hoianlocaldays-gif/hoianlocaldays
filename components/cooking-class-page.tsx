@@ -26,6 +26,11 @@ export function CookingClassPage() {
     </section>
     <section className="tra-que-practical section"><div><p className="eyebrow">Good to know</p><h2>Simple details before you go.</h2></div><div className="tra-que-practical-grid"><article><h3>Meeting point</h3><p>Tra Que Garden Restaurant &amp; Vietnamese Cooking Class in Tra Que Vegetable Village.</p></article><article><h3>Group size</h3><p>Minimum two participants and a maximum of ten guests per class.</p></article><article><h3>Transport</h3><p>Transport assistance can be arranged on request for an additional fee, subject to availability.</p></article><article><h3>What is not included</h3><p>No market visit, bicycle tour or basket-boat ride is included in this experience.</p></article></div></section>
     <section className="tra-que-final section"><div><p className="eyebrow">Ready to join?</p><h2>Reserve directly with Tra Que Garden.</h2></div><div><p>Check the current sessions and send your booking details on the Tra Que Garden website. The team confirms availability before the reservation is final.</p><a className="primary-button" href={experience.bookingUrl} target="_blank" rel="noopener noreferrer">View dates &amp; reserve</a><p><strong>No payment now · Pay on arrival.</strong></p></div></section>
+    <section className="tra-que-practical section" aria-labelledby="private-villa-option">
+      <h2 id="private-villa-option">Cook at your villa</h2>
+      <p>Staying in a private villa or renting an entire house in Hoi An? We can bring a three-hour cooking class to you.</p>
+      <Link className="secondary-button" href="/private-villa-cooking-class-hoi-an">Explore the private villa cooking class</Link>
+    </section>
     <nav className="tra-que-related section" aria-label="Continue planning"><Link href="/what-to-expect-hoi-an-cooking-class">What to expect from a cooking class</Link><Link href="/hoi-an-food-guide">Hoi An food guide</Link><Link href="/things-to-do-in-hoi-an">More things to do in Hoi An</Link></nav>
   </main>;
 }
