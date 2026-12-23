@@ -175,6 +175,15 @@ test("services homepage and transfer flow preserve the approved booking contract
   assert.match(transferSource, /Price on request/i);
 });
 
+test("private villa cooking applies the approved 2027 Lunar New Year surcharge", async () => {
+  const source = await readFile(new URL("../components/villa-cooking-booking.tsx", import.meta.url), "utf8");
+  assert.match(source, /tetSurchargeStart = "2027-02-05"/);
+  assert.match(source, /tetSurchargeEnd = "2027-02-10"/);
+  assert.match(source, /tetSurchargeMultiplier = 1\.2/);
+  assert.match(source, /Includes the 20% Lunar New Year surcharge/);
+  assert.match(source, /Lunar New Year surcharge:.*20%/s);
+});
+
 test("Teh Dar guide is indexable and embeds the approved GetYourGuide widget", async () => {
   const [page, sitemap] = await Promise.all([
     readFile(routeFile("/teh-dar-show-hoi-an"), "utf8"),

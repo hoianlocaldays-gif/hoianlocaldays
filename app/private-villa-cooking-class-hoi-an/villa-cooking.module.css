@@ -122,6 +122,12 @@
   font-weight: 800;
 }
 
+.total small {
+  flex-basis: 100%;
+  color: #8a2d20;
+  font-weight: 700;
+}
+
 .booking .error {
   color: #8a2d20;
   font-weight: 700;

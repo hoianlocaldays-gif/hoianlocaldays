@@ -9,6 +9,9 @@ const hoiAnDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit",
 });
 const money = new Intl.NumberFormat("en-US");
+const tetSurchargeStart = "2027-02-05";
+const tetSurchargeEnd = "2027-02-10";
+const tetSurchargeMultiplier = 1.2;
 const sessions = [
   { hour: "10", label: "10:00 AM" },
   { hour: "17", label: "5:00 PM" },
@@ -16,11 +19,14 @@ const sessions = [
 
 export function VillaCookingBooking() {
   const [minDate, setMinDate] = useState("");
+  const [date, setDate] = useState("");
   const [guests, setGuests] = useState("4");
   const [error, setError] = useState("");
   const count = Number(guests);
   const rate = count < 4 ? 900000 : 700000;
   const validCount = Number.isSafeInteger(count) && count > 0;
+  const hasTetSurcharge = date >= tetSurchargeStart && date <= tetSurchargeEnd;
+  const total = validCount ? rate * count * (hasTetSurcharge ? tetSurchargeMultiplier : 1) : 0;
 
   useEffect(() => {
     setMinDate(hoiAnDate.format(Date.now() + noticePeriod));
@@ -29,10 +35,10 @@ export function VillaCookingBooking() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const date = String(form.get("date"));
+    const requestedDate = String(form.get("date"));
     const session = sessions.find(({ hour }) => hour === form.get("time"));
     const cutoff = Date.now() + noticePeriod;
-    if (!session || Date.parse(`${date}T${session.hour}:00:00+07:00`) < cutoff) {
+    if (!session || Date.parse(`${requestedDate}T${session.hour}:00:00+07:00`) < cutoff) {
       setError("Choose a session that starts at least 24 hours from now, Hoi An time.");
       return;
     }
@@ -44,10 +50,11 @@ export function VillaCookingBooking() {
     const message = [
       "Hello Hoi An Local Days, I’d like to request a private villa cooking class.",
       "",
-      `Date: ${date}`,
+      `Date: ${requestedDate}`,
       `Start time: ${session.label} (Hoi An time)`,
       `Guests: ${count}`,
-      `Estimated total: ${money.format(rate * count)} VND`,
+      `Lunar New Year surcharge: ${hasTetSurcharge ? "20%" : "Not applicable"}`,
+      `Estimated total: ${money.format(total)} VND`,
       `Name: ${form.get("name")}`,
       `Email: ${form.get("email")}`,
       `WhatsApp: ${form.get("whatsapp")}`,
@@ -63,10 +70,11 @@ export function VillaCookingBooking() {
     <form className={`transfer-form ${styles.booking}`} id="booking" aria-labelledby="villa-booking-title" onSubmit={submit} onChange={() => setError("")}>
       <h2 id="villa-booking-title">Request your class</h2>
       <p>700,000 VND per guest for groups of 4 or more. For 1–3 guests, a 200,000 VND surcharge per person brings the rate to 900,000 VND per guest.</p>
+      <p><strong>Lunar New Year:</strong> a 20% surcharge applies to classes from 5–10 February 2027, inclusive.</p>
       <fieldset>
         <legend>Class details</legend>
         <div className="transfer-row">
-          <label>Date<input type="date" name="date" min={minDate || undefined} required aria-describedby="villa-notice" /></label>
+          <label>Date<input type="date" name="date" min={minDate || undefined} value={date} onChange={(event) => setDate(event.target.value)} required aria-describedby="villa-notice" /></label>
           <label>Start time<select name="time" defaultValue="" required aria-describedby="villa-notice">
             <option value="" disabled>Select a time</option>
             {sessions.map(({ hour, label }) => <option key={hour} value={hour}>{label}</option>)}
@@ -88,7 +96,8 @@ export function VillaCookingBooking() {
       </fieldset>
       <div className={styles.total}>
         <strong>Estimated total</strong>
-        <output aria-live="polite">{validCount ? `${money.format(rate * count)} VND` : "Enter your guest count"}</output>
+        <output aria-live="polite">{validCount ? `${money.format(total)} VND` : "Enter your guest count"}</output>
+        {hasTetSurcharge ? <small>Includes the 20% Lunar New Year surcharge.</small> : null}
       </div>
       <p className="transfer-hint">Your booking is confirmed when we reply. No prepayment is required. Pay after the class.</p>
       {error && <p className={styles.error} role="alert">{error}</p>}
