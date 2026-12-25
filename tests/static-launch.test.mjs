@@ -167,7 +167,9 @@ test("services homepage and transfer flow preserve the approved booking contract
   assert.match(transfer, /Send request via WhatsApp/i);
   assert.match(transfer, /84904885502/);
   assert.match(transfer, /No prepayment required/i);
-  for (const price of ["100,000", "150,000", "250,000", "350,000", "1,000,000", "800,000", "2,200,000"]) assert.match(transfer, new RegExp(price));
+  for (const price of ["300,000", "400,000", "550,000", "900,000", "1,100,000", "1,500,000", "750,000", "850,000", "1,200,000", "2,000,000", "2,200,000", "3,100,000"]) assert.match(transfer, new RegExp(price));
+  assert.doesNotMatch(transfer, /Hoi An local transfer/i);
+  assert.match(transfer, /50,000 VND surcharge per vehicle/);
   assert.match(home, /Custom private trip/i);
   assert.match(transfer, /Custom trip · tell us your route/i);
   assert.match(transferSource, /Pickup location/i);
