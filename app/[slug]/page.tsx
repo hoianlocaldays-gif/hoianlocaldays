@@ -55,7 +55,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (slug === "cooking-classes-hoi-an") {
     const title = "Tra Que Garden Cooking Class in Hoi An | Local Experience";
     const description = "Join a family-run cooking and farming experience at Tra Que Garden in Hoi An, with small groups, four Vietnamese preparations and no prepayment.";
-    return { title: { absolute: title }, description, alternates: { canonical: `/${slug}` }, openGraph: { title, description, url: `/${slug}`, images: [socialImage], type: "article" }, twitter: { card: "summary_large_image", title, description, images: [socialImage.url] } };
+    const image = { url: "/images/services/traque-social.jpg", width: 1200, height: 630, alt: "Guests showing dishes they prepared at Tra Que Garden" };
+    return { title: { absolute: title }, description, alternates: { canonical: `/${slug}` }, openGraph: { title, description, url: `/${slug}`, images: [image], type: "article" }, twitter: { card: "summary_large_image", title, description, images: [image.url] } };
   }
   if (slug === "things-to-do-in-hoi-an") {
     const title = "Best Things to Do in Hoi An | Local Guide 2026";

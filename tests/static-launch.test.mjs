@@ -69,7 +69,9 @@ test("static export contains every launch route with indexable production metada
     assert.match(html, /<meta[^>]+name=["']description["'][^>]+content=["'][^"']+["']/i, `${route} must contain a meta description`);
     assert.doesNotMatch(html, /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i, `${route} must remain indexable`);
     assert.match(html, new RegExp(`<meta[^>]+property=["']og:url["'][^>]+content=["']${canonical.replaceAll("/", "\\/")}["']`, "i"), `${route} must use its canonical Open Graph URL`);
-    assert.match(html, /<meta[^>]+property=["']og:image["'][^>]+content=["']https:\/\/hoianlocaldays\.com\/og\.png["']/i, `${route} must use the public Open Graph image`);
+    const image = route === "/" ? "/images/services/hoi-an-social.jpg" : route === "/cooking-classes-hoi-an" ? "/images/services/traque-social.jpg" : "/og.png";
+    assert.ok(html.includes(`property="og:image" content="https://hoianlocaldays.com${image}"`), `${route} must use its expected Open Graph image`);
+    if (route === "/") assert.match(html, /rel="icon" href="\/hal-icon\.svg"/);
     assert.doesNotMatch(html, /pages\.dev|netlify\.app|localhost/i, `${route} exposes a non-production hostname`);
     for (const copy of developmentCopy) assert.doesNotMatch(html, new RegExp(copy, "i"), `${route} exposes development copy`);
   }
