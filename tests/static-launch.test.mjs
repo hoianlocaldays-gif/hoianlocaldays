@@ -11,6 +11,7 @@ const launchRoutes = [
   "/things-to-do-in-hoi-an",
   "/cooking-classes-hoi-an",
   "/private-villa-cooking-class-hoi-an",
+  "/private-chef-bbq-hoi-an",
   "/basket-boat-hoi-an",
   "/cam-thanh-coconut-village",
   "/hoi-an-food-guide",
@@ -69,7 +70,7 @@ test("static export contains every launch route with indexable production metada
     assert.match(html, /<meta[^>]+name=["']description["'][^>]+content=["'][^"']+["']/i, `${route} must contain a meta description`);
     assert.doesNotMatch(html, /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i, `${route} must remain indexable`);
     assert.match(html, new RegExp(`<meta[^>]+property=["']og:url["'][^>]+content=["']${canonical.replaceAll("/", "\\/")}["']`, "i"), `${route} must use its canonical Open Graph URL`);
-    const image = route === "/" ? "/images/services/hoi-an-social.jpg" : route === "/cooking-classes-hoi-an" ? "/images/services/traque-social.jpg" : "/og.png";
+    const image = route === "/" ? "/images/services/hoi-an-social.jpg" : route === "/cooking-classes-hoi-an" ? "/images/services/traque-social.jpg" : route === "/private-chef-bbq-hoi-an" ? "/images/private-dining/bbq-skewers.webp" : "/og.png";
     assert.ok(html.includes(`property="og:image" content="https://hoianlocaldays.com${image}"`), `${route} must use its expected Open Graph image`);
     if (route === "/") assert.match(html, /rel="icon" href="\/hal-icon\.svg"/);
     assert.doesNotMatch(html, /pages\.dev|netlify\.app|localhost/i, `${route} exposes a non-production hostname`);
@@ -542,4 +543,17 @@ test("basket boat with kids guide supports a family decision without making safe
     const html = await readFile(routeFile(route), "utf8");
     assert.match(html, /href="\/basket-boat-hoi-an-with-kids"/i, `${route} must link contextually to the family basket-boat guide`);
   }
+});
+
+test("private dining page exposes approved menus, custom quote and booking channels", async () => {
+  const html = await readFile(routeFile("/private-chef-bbq-hoi-an"), "utf8");
+  const home = await readFile(routeFile("/"), "utf8");
+  const source = await readFile(new URL("../app/private-chef-bbq-hoi-an/private-dining.jsx", import.meta.url), "utf8");
+  for (const code of ["B1","B2","B3","B4","D1","D2","D3","D4","custom"]) assert.ok(html.includes(`data-code="${code}"`));
+  assert.match(html, /Children aged 6–10 pay 70%/);
+  assert.match(html, /1,000,000 VND/);
+  assert.match(html, /lobster/i);
+  assert.match(source, /84904885502/);
+  assert.match(source, /mailto:hoianlocaldays@gmail.com/);
+  assert.match(home, /href="\/private-chef-bbq-hoi-an"/);
 });

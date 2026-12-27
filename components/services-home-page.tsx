@@ -64,6 +64,19 @@ export function ServicesHomePage() {
       </div>
     </section>
 
+    <section className="services-section" id="private-dining">
+      <div className="services-wrap">
+        <div className="services-heading"><div><p className="services-eyebrow">Private Chef &amp; BBQ</p><h2>A dinner worth staying in for.</h2></div><p>Enjoy a private meal at your villa, from generous BBQ feasts and set dinners to a customized seafood menu.</p></div>
+        <div className="services-cooking-grid">
+          <figure><img src="/images/private-dining/bbq-skewers.webp" alt="Chicken, squid and meat skewers on a barbecue grill" width="1882" height="1366" loading="lazy"/></figure>
+          <div className="services-feature-copy"><h3>Private dining at your villa</h3><p>Choose from eight menus and bespoke dining options including lobster and premium seafood. Private chef, serving staff, setup and cleanup are included.</p>
+          <div className="services-tags"><span>From $20 per adult</span><span>Minimum 4 guests per menu</span><span>Book at least one day ahead</span></div>
+          <p className="services-note">A deposit of 1,000,000 VND is required after availability is confirmed.</p>
+          <TrackedLink className="services-button services-button-dark" href="/private-chef-bbq-hoi-an" sourcePage="homepage" destinationPage="/private-chef-bbq-hoi-an" section="private_dining" ctaId="home_private_dining">Explore menus &amp; request a dinner</TrackedLink></div>
+        </div>
+      </div>
+    </section>
+    
     <section className="services-section services-cars" id="cars">
       <div className="services-wrap">
         <div className="services-heading"><div><p className="services-eyebrow">Airport transfers & private cars</p><h2>Your group. Your own car.</h2></div><p>Choose your route and vehicle. See the rate before sending your request, with a driver just for your group.</p></div>

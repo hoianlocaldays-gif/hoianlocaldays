@@ -10,6 +10,7 @@ const launchRoutes = [
   "/things-to-do-in-hoi-an",
   "/cooking-classes-hoi-an",
   "/private-villa-cooking-class-hoi-an",
+  "/private-chef-bbq-hoi-an",
   "/basket-boat-hoi-an",
   "/cam-thanh-coconut-village",
   "/hoi-an-food-guide",
