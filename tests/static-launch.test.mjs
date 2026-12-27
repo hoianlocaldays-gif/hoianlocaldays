@@ -545,6 +545,15 @@ test("basket boat with kids guide supports a family decision without making safe
   }
 });
 
+test("private dining email inquiry includes both guest contact fields", async () => {
+  const html = await readFile(routeFile("/private-chef-bbq-hoi-an"), "utf8");
+  const source = await readFile(new URL("../app/private-chef-bbq-hoi-an/private-dining.jsx", import.meta.url), "utf8");
+  assert.match(html, /<input id="guestName"[^>]*required/);
+  assert.match(html, /<input id="guestWhatsApp"[^>]*type="tel"[^>]*required/);
+  assert.match(source, /channel==='Email'\?\['Guest name: '.*guestName.*'Guest WhatsApp: '.*guestWhatsApp/);
+  assert.match(source, /mailto:hoianlocaldays@gmail\.com/);
+});
+
 test("private dining page exposes approved menus, custom quote and booking channels", async () => {
   const html = await readFile(routeFile("/private-chef-bbq-hoi-an"), "utf8");
   const home = await readFile(routeFile("/"), "utf8");
